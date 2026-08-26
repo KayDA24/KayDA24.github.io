@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kwon Dokyun — undergraduate student at Sungkyunkwan University studying Psychology and Artificial Intelligence."
+    />
+    <meta name="theme-color" content="#f4f1e9" />
+    <title>Kwon Dokyun</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-shell header-inner">
+        <a class="wordmark" href="#top" aria-label="Go to top">
+          <span class="wordmark-mark" aria-hidden="true">KD</span>
+          <span id="nav-name">Kwon Dokyun</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <span id="dynamic-nav"></span>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero site-shell" id="top" aria-labelledby="hero-name">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">UNDERGRADUATE STUDENT</p>
+          <h1 id="hero-name">Kwon<br />Dokyun<span class="accent-dot">.</span></h1>
+          <p class="hero-subtitle" id="hero-subtitle">Psychology <span aria-hidden="true">×</span> Artificial Intelligence</p>
+          <p class="hero-description" id="hero-description"></p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="email-button" href="mailto:kwondokyun0522@gmail.com">Get in touch</a>
+            <a class="button button-secondary" id="github-button" href="https://github.com/KayDA24" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Kwon Dokyun monogram">
+          <div class="orbit orbit-large" aria-hidden="true"></div>
+          <div class="orbit orbit-small" aria-hidden="true"></div>
+          <div class="monogram" id="profile-visual">
+            <span id="initials">KD</span>
+          </div>
+          <p class="visual-caption">SEOUL · SKKU</p>
+        </div>
+      </section>
+
+      <section class="section site-shell" id="about" aria-labelledby="about-title">
+        <div class="section-label">01 / ABOUT</div>
+        <div class="about-grid">
+          <h2 id="about-title">At the intersection of people and intelligent systems.</h2>
+          <div class="about-copy">
+            <p id="about-description"></p>
+            <dl class="detail-list">
+              <div>
+                <dt>University</dt>
+                <dd id="university"></dd>
+              </div>
+              <div>
+                <dt>Fields of study</dt>
+                <dd id="fields"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <div id="dynamic-sections"></div>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="site-shell contact-inner">
+          <div class="section-label">CONTACT</div>
+          <h2 id="contact-title">Let&rsquo;s connect.</h2>
+          <p>For research conversations, project ideas, or collaboration, feel free to reach out.</p>
+          <a class="contact-email" id="contact-email" href="mailto:kwondokyun0522@gmail.com">
+            kwondokyun0522@gmail.com <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell footer-inner">
+        <p>© <span id="current-year"></span> <span id="footer-name">Kwon Dokyun</span></p>
+        <p>Built with care · Hosted on GitHub Pages</p>
+      </div>
+    </footer>
+
+    <noscript>This website requires JavaScript to display its content.</noscript>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

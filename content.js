@@ -1,56 +1,226 @@
-/*
- * 홈페이지 내용은 이 파일만 수정하면 됩니다.
- * 배열이 비어 있으면 해당 섹션은 홈페이지에 나타나지 않습니다.
- */
-
+// Public CV content. Papers are ordered newest first; add new titles at the top.
 window.SITE_CONTENT = {
-  name: "Kwon Dokyun",
-  initials: "KD",
-  role: "Undergraduate Student",
-  headline: "Psychology × Artificial Intelligence",
-  university: "Sungkyunkwan University (SKKU)",
-  fields: "Psychology · Artificial Intelligence (Double Major)",
-  about:
-    "I am an undergraduate student at Sungkyunkwan University, double-majoring in Psychology and Artificial Intelligence.",
-  email: "kwondokyun0522@gmail.com",
-  github: "https://github.com/KayDA24",
-
-  // 사진을 추가할 때 예: "assets/profile.jpg"
-  profileImage: "",
-
-  // CV를 추가할 때 예: "assets/CV_Kwon_Dokyun.pdf"
-  cvUrl: "",
-
-  // 예: ["Multimodal Learning", "Vision-Language Models", "Anomaly Detection"]
-  researchInterests: [],
-
-  // 예: { date: "2026.08", title: "Started a new research project.", url: "" }
-  news: [],
-
-  // 예:
-  // {
-  //   title: "CLIP: Core Reimplementation and Behavioral Reproduction",
-  //   description: "A compact, reproducible implementation of CLIP's core learning mechanism.",
-  //   tags: ["PyTorch", "Multimodal Learning"],
-  //   url: "https://github.com/KayDA24/clip-core-reimplementation"
-  // }
-  projects: [],
-
-  // 예:
-  // {
-  //   title: "Paper title",
-  //   authors: "Author One, Kwon Dokyun",
-  //   venue: "Conference or Journal, 2027",
-  //   url: ""
-  // }
-  publications: [],
-
-  // 예:
-  // {
-  //   title: "Undergraduate Research Program",
-  //   organization: "Sungkyunkwan University",
-  //   period: "2026",
-  //   description: "Short description"
-  // }
-  activities: [],
+  "profile": {
+    "name": "DoKyun Kwon",
+    "headline": "Undergraduate Researcher",
+    "institution": "",
+    "location": "",
+    "about": "Hi, I'm Dokyun Kwon, an undergraduate researcher at Sungkyunkwan University. My research interests lie in multimodal learning, robot learning, and world models. I am particularly interested in bridging the gap between future prediction and reliable decision-making in robots. My long-term goal is to develop world models that enable robots to anticipate the consequences of their actions, account for uncertainty, and adapt their plans to unexpected changes in dynamic, real-world environments.",
+    "interests": "Multimodal Learning, Robot Learning, World Models, 3D Gaussian Splatting, Anomaly Detection",
+    "email": "kwondokyun0522@gmail.com",
+    "github": "",
+    "scholar": "",
+    "linkedin": "https://www.linkedin.com/in/dokyun-kwon-142186284/",
+    "website": "",
+    "photo": "assets/profile.jpg"
+  },
+  "projects": [
+    {
+      "id": "72eaeb5f-53a9-48b6-83bd-9486d52e8606",
+      "kind": "project",
+      "title": "[Industry–Academia Collaboration] Used Vehicle Damage Classification and Detection (CHEXCAR)",
+      "subtitle": "",
+      "period": "",
+      "description": "Developed a computer vision model in collaboration with CHEXCAR to classify exterior vehicle damage and highlight suspected damage regions to assist used vehicle inspections.",
+      "url": "",
+      "tags": "",
+      "status": "completed",
+      "createdAt": 1790952477924
+    },
+    {
+      "id": "aea1e245-655e-4ad7-9ef8-7155bcee015f",
+      "kind": "project",
+      "title": "[URP] RuleCF-AD: Rule-Guided Counterfactual Learning for Logical Anomaly Detection",
+      "subtitle": "",
+      "period": "",
+      "description": "Developing a multimodal framework that combines natural-language rules and counterfactual image interventions to improve logical anomaly detection and the faithfulness of model decisions.",
+      "url": "",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790952119382
+    }
+  ],
+  "awards": [
+    {
+      "id": "b56f07ae-5163-4d03-97e5-b1f32ff9dee1",
+      "kind": "award",
+      "title": "1st Place — LG Aimers 9th Offline AI Hackathon",
+      "subtitle": "LG AI Research",
+      "period": "Sep 2026",
+      "description": "Ranked 1st out of 33 ranked finalist teams in baseball pitch command prediction; received the Minister of Employment and Labor Award.",
+      "url": "https://dacon.io/competitions/official/236767/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954434010
+    },
+    {
+      "id": "c49fd106-8f2f-4521-aff7-2694a4458fe6",
+      "kind": "award",
+      "title": "Outstanding Award — BARAM 2026: 3rd Wind Power Forecasting AI Competition",
+      "subtitle": "Korea East-West Power & GS E&R",
+      "period": "Aug 2026",
+      "description": "Ranked 6th out of 985 teams in forecasting wind power generation using weather data.",
+      "url": "https://dacon.io/competitions/official/236727/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954369771
+    },
+    {
+      "id": "d5cfe0e6-5b62-4637-9e15-94d38e479c64",
+      "kind": "award",
+      "title": "2nd Place — Structural Stability Physical Reasoning AI Challenge",
+      "subtitle": "DACON",
+      "period": "Apr 2026",
+      "description": "Ranked 2nd out of 484 teams in predicting structural stability through visual physical reasoning.",
+      "url": "https://dacon.io/competitions/official/236686/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954330854
+    },
+    {
+      "id": "067d68c0-2f2e-41b3-8986-4635ad667d25",
+      "kind": "award",
+      "title": "2nd Place — DACON × BDA 2nd Student Completion Prediction AI Challenge",
+      "subtitle": "BDA (Big Data Analysis) & DACON",
+      "period": "Mar 2026",
+      "description": "Ranked 2nd out of 733 teams in predicting student course completion from learner data.",
+      "url": "https://dacon.io/competitions/official/236664/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954305617
+    },
+    {
+      "id": "c30f2c14-bb70-4a8a-bc8f-4f33f7a082d4",
+      "kind": "award",
+      "title": "Outstanding Award — The 2nd Global Quantum AI Competition",
+      "subtitle": "NORMA & AIFactory",
+      "period": "Feb 2026",
+      "description": "Received the Outstanding Award after advancing as one of 10 finalist teams out of 137 teams worldwide.",
+      "url": "https://aifactory.space/ko/competitions/9245",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954284593
+    },
+    {
+      "id": "5123049a-3055-492d-8393-34f3b461493a",
+      "kind": "award",
+      "title": "Encouragement Award — K League–University of Seoul AI Competition, Algorithm Track",
+      "subtitle": "University of Seoul & K League",
+      "period": "Jan 2026",
+      "description": "Ranked 8th out of 937 teams in predicting pass destination coordinates from K League match sequences.",
+      "url": "https://dacon.io/competitions/official/236647/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790954234907
+    },
+    {
+      "id": "a9a999d1-06a8-422b-bde7-e5d15bdb84a3",
+      "kind": "award",
+      "title": "Outstanding Award — Paju Citizen AI Innovation Idea Competition",
+      "subtitle": "Paju City",
+      "period": "Dec 2025",
+      "description": "Ranked 4th out of 29 teams for an AI-powered travel guide for Paju.",
+      "url": "https://dacon.io/competitions/official/236612/overview/description",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790953647724
+    }
+  ],
+  "education": [
+    {
+      "id": "a03b7a70-9c91-46ff-ba02-7451457c74bf",
+      "kind": "education",
+      "title": "Sungkyunkwan University, Undergraduate Research Intern, IMC Lab",
+      "subtitle": "",
+      "period": "Nov 2026 - Present",
+      "description": "",
+      "url": "",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790952788319
+    },
+    {
+      "id": "0dcf58f0-e83d-4f6c-9829-004ee34039f8",
+      "kind": "education",
+      "title": "Sungkyunkwan University, Bachelor's Degree in Applied Artificial Intelligence (Double Major)",
+      "subtitle": "",
+      "period": "Feb 2026 - Present",
+      "description": "",
+      "url": "",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790952727684
+    },
+    {
+      "id": "6fdf2382-aa49-4406-81ae-fc0d7d09a633",
+      "kind": "education",
+      "title": "Sungkyunkwan University, Bachelor's Degree in Psychology",
+      "subtitle": "",
+      "period": "Feb 2021 - Present",
+      "description": "",
+      "url": "",
+      "tags": "",
+      "status": "ongoing",
+      "createdAt": 1790952670158
+    }
+  ],
+  "readingTitle": "Reading log · Just for fun",
+  "readingIntro": "A personal record of papers I’ve read, just for the joy of learning.",
+  "papers": [
+    "Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation",
+    "Training Agents Inside of Scalable World Models",
+    "MolmoAct2: Action Reasoning Models for Real-world Deployment",
+    "GE-Sim 2.0: A Roadmap Towards Comprehensive Closed-loop Video World Simulators for Robotic Manipulation",
+    "Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution",
+    "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations",
+    "DreamGen: Unlocking Generalization in Robot Learning through Neural Trajectories",
+    "World-Language-Action Model for Unified World Modeling, Language Reasoning, and Action Synthesis",
+    "Moto: Latent Motion Token as the Bridging Language for Learning Robot Manipulation from Videos",
+    "OSCAR: Omni-Embodiment Action-Conditioned World Model for Robotics",
+    "VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference",
+    "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+    "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets",
+    "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+    "π0: A Vision-Language-Action Flow Model for General Robot Control",
+    "DINOv2: Learning Robust Visual Features without Supervision",
+    "DINO-WM: World Models on Pre-trained Visual Features Enable Zero-shot Planning",
+    "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "DayDreamer: World Models for Physical Robot Learning",
+    "Dream to Control: Learning Behaviors by Latent Imagination",
+    "World Models",
+    "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "Comprehensive survey on advances and challenges in RGB-D semantic segmentation",
+    "Towards Training-free Anomaly Detection with Vision and Language Foundation Models",
+    "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+    "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models",
+    "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection",
+    "Group Normalization",
+    "Predictive maintenance in aircraft engine maintenance using the C-MAPSS dataset: performance comparison and evaluation of machine learning classification algorithms",
+    "Learning Transferable Visual Models From Natural Language Supervision",
+    "Flamingo: a Visual Language Model for Few-Shot Learning",
+    "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "AgentBench: Evaluating LLMs as Agents",
+    "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+    "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "Training Language Models to Follow Instructions with Human Feedback",
+    "A Survey on Large Language Model based Autonomous Agents",
+    "Language Models are Few-Shot Learners",
+    "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "Attention Is All You Need",
+    "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+    "XGBoost: A Scalable Tree Boosting System",
+    "Why do tree-based models still outperform deep learning on typical tabular data?"
+  ],
+  "updatedAt": 1790955879510
 };

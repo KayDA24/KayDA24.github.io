@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="32" fill="#17201c"/>
-  <text x="32" y="39" fill="#70d6b8" font-family="Georgia, serif" font-size="23" text-anchor="middle">KD</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#315c9f"/><path d="M12 10h6c8 0 12 4 12 10s-4 10-12 10h-6zm5 5v10h1c5 0 7-2 7-5s-2-5-7-5z" fill="white"/></svg>

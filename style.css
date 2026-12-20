@@ -53,13 +53,13 @@ nav a:hover,button:hover {text-decoration:none;color:var(--blue)}
   background:radial-gradient(ellipse at center,#f8fafff7 0%,#f5f8ffe0 40%,#ebf1fc80 100%);
   backdrop-filter:blur(4px);
 }
-.cat-stage svg {position:relative;width:min(96vmin,640px);height:auto;overflow:visible;stroke:none;stroke-width:0}
+.cat-stage svg {position:relative;width:min(96vmin,590px);height:auto;overflow:visible;fill:#172134;stroke:none}
 @media (prefers-reduced-motion:no-preference) {
-  .cat-breath,.cat-body {transform-origin:27px 40px}
-  .cat-head {transform-origin:37px 23px}
-  .cat-tail {transform-origin:18px 37px}
-  .cat-bell {transform-origin:37px 23px}
-  .cat-head,.cat-body,.cat-tail {transition:transform .16s ease-out}
+  .mark :is(.cat-breath,.cat-body) {transform-origin:27px 40px}
+  .mark .cat-head {transform-origin:37px 23px}
+  .mark .cat-tail {transform-origin:18px 37px}
+  .mark .cat-bell {transform-origin:37px 23px}
+  .mark :is(.cat-head,.cat-body,.cat-tail) {transition:transform .16s ease-out}
   .mark.asleep :is(.cat-head,.cat-body,.cat-tail) {
     transition:transform .65s cubic-bezier(.42,0,.32,1);
   }

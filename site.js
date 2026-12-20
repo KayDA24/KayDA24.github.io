@@ -4,6 +4,42 @@
   const nav = [...document.querySelectorAll("nav a")];
   const sections = nav.map(link => document.querySelector(link.hash));
   const header = document.querySelector("header");
+  const viewer = document.getElementById("figure-view");
+  const scroller = viewer.querySelector(".view-scroll");
+  const figure = scroller.querySelector("img");
+  const scale = viewer.querySelector(".scale");
+  const korean = () => root.lang === "ko";
+
+  function zoom(large) {
+    scroller.classList.toggle("large", large);
+    scale.setAttribute("aria-pressed", String(large));
+    scale.textContent = korean() ? (large ? "전체 보기" : "확대") : (large ? "Fit to screen" : "Zoom in");
+    scroller.scrollTo(0,0);
+  }
+  document.querySelectorAll(".zoom").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+      event.preventDefault();
+      viewer.querySelector("h3").textContent = korean() ? link.dataset.titleKo : link.dataset.title;
+      figure.src = link.href;
+      figure.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      zoom(viewer.clientWidth < 760);
+    });
+  });
+  [scale, figure].forEach(control => control.addEventListener("click", () => zoom(!scroller.classList.contains("large"))));
+  viewer.querySelector(".dismiss").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  document.querySelectorAll(".fold").forEach(button => {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const details = button.closest("details");
+      details.open = false;
+      const summary = details.querySelector("summary");
+      summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:"start"});
+    });
+  });
 
   function highlight() {
     const pivot = header.offsetHeight + 54;
@@ -17,10 +53,15 @@
   }
 
   function setLanguage(code) {
-    const before = [...document.querySelectorAll("section, .study, .awards li, .topic")].reverse()
+    const before = [...document.querySelectorAll("section, .study, .awards li, details[open] .topic, details[open] .measure, .diagram")].reverse()
       .find(item => item.getClientRects().length && item.getBoundingClientRect().top <= header.offsetHeight+54);
     const top = before?.getBoundingClientRect().top;
     root.lang = code;
+    document.querySelectorAll(".zoom").forEach(link => {
+      const img = link.querySelector("img");
+      img.dataset.altEn ||= img.alt;
+      img.alt = korean() ? link.dataset.altKo : img.dataset.altEn;
+    });
     langs.querySelectorAll("button").forEach(button => {
       button.setAttribute("aria-pressed", String(code === button.id));
     });
@@ -55,7 +96,7 @@
     item.scrollIntoView({block:"start"});
     highlight();
   }
-  document.querySelectorAll('a[href="#pitch-command"], .permalink').forEach(link => {
+  document.querySelectorAll(".permalink").forEach(link => {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

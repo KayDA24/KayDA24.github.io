@@ -36,7 +36,49 @@ nav a:hover,button:hover {text-decoration:none;color:var(--blue)}
 .cv:hover {background:var(--blue);text-decoration:none}
 :focus-visible {outline:2px solid var(--blue);outline-offset:5px}
 ::selection {background:#dceaff}
-.mark {display:flex}
+.mark {display:flex;touch-action:manipulation}
+.mark .cat {fill:#172134;stroke:none;overflow:visible;transform-origin:50% 87%}
+.cat-closed,.cat-wide,.cat-dream {opacity:0}
+.cat-dream {pointer-events:none}
+@media (prefers-reduced-motion:no-preference) {
+  .cat-breath,.cat-body {transform-origin:27px 40px}
+  .cat-head {transform-origin:37px 23px}
+  .cat-tail {transform-origin:18px 37px}
+  .cat-bell {transform-origin:37px 23px}
+  .cat-head,.cat-body,.cat-tail {transition:transform .16s ease-out}
+  .mark.asleep :is(.cat-head,.cat-body,.cat-tail) {
+    transition:transform .65s cubic-bezier(.42,0,.32,1);
+  }
+  .mark.asleep .cat-body {transform:scale(1.04,.62)}
+  .mark.asleep .cat-head {transform:translateY(11px) rotate(9deg)}
+  .mark.asleep .cat-tail {transform:scaleY(.55) rotate(-9deg);animation:tail-tip 5.6s ease-in-out infinite}
+  .mark.asleep .cat-breath {animation:purr 2.8s ease-in-out infinite}
+  .mark.asleep .cat-dream {opacity:1}
+  .mark.asleep .cat-dream path {opacity:0;animation:dream 2.8s .55s ease-in-out infinite}
+  .mark.asleep .cat-dream path+path {animation-delay:.95s}
+  .mark:is(.asleep,.pouncing) .cat-eyes {opacity:0}
+  .mark.asleep .cat-closed,.mark.pouncing .cat-wide {opacity:1}
+  .mark.pouncing .cat-tail {transform:rotate(14deg)}
+  .mark.pouncing .cat-bell {animation:jingle .34s ease-in-out 3}
+  @keyframes purr {
+    50% {transform:scale(1.015,1.06)}
+  }
+  @keyframes tail-tip {
+    0%,60%,100% {rotate:0deg}
+    70% {rotate:13deg}
+    77% {rotate:4deg}
+    84% {rotate:9deg}
+  }
+  @keyframes dream {
+    0% {opacity:0;transform:translate(-1px,2px)}
+    28%,46% {opacity:.85}
+    80%,100% {opacity:0;transform:translate(2px,-6px)}
+  }
+  @keyframes jingle {
+    25% {transform:rotate(-25deg)}
+    75% {transform:rotate(25deg)}
+  }
+}
 .cv {background:var(--ink);color:#fff;gap:10px;padding:7px 16px;border-radius:6px;font-size:14px;font-weight:600}
 svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 svg.linkedin {fill:currentColor;stroke:none}

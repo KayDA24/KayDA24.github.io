@@ -12,8 +12,9 @@
   <meta property="og:url" content="https://kayda24.github.io/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="Jakarta.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="site.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="site.js?v=5"></script>
+  <script defer src="cat.js?v=1"></script>
 </head>
 <body id="about">
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ko">본문으로 건너뛰기</span></a>
@@ -42,6 +43,7 @@
             <path d="M51 11h4l-4 4h4"/>
             <path d="M56 4h6l-6 6h6"/>
           </g>
+          <path class="cat-warning" fill="none" stroke="#ec5949" stroke-width="2.3" d="M48 0q4 0 4-4m4 0q0 4 4 4m0 4q-4 0-4 4m-4 0q0-4-4-4"/>
         </svg>
       </a>
       <nav>
@@ -476,5 +478,116 @@
     </div>
     <div class="view-scroll" tabindex="0"><img alt=""></div>
   </dialog>
+  <template id="cat-scene">
+    <div class="cat-stage" aria-hidden="true">
+      <div class="cat-veil"></div>
+      <svg viewBox="-240 -240 480 480" focusable="false">
+        <defs>
+          <linearGradient id="fur" x1=".3" y1="0" x2=".56" y2=".93">
+            <stop stop-color="#364769"/><stop offset=".48" stop-color="#202d49"/><stop offset="1" stop-color="#121a31"/>
+          </linearGradient>
+          <linearGradient id="honey" x1="0" y1="0" x2=".18" y2="1">
+            <stop stop-color="#ff9e36"/><stop offset=".54" stop-color="#ffcb55"/><stop offset="1" stop-color="#ffed9c"/>
+          </linearGradient>
+          <radialGradient id="gold" cx=".34" cy=".18" r=".86">
+            <stop stop-color="#fff2a4"/><stop offset=".5" stop-color="#ffcb41"/><stop offset="1" stop-color="#e98b19"/>
+          </radialGradient>
+          <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ffbac1"/><stop offset="1" stop-color="#ee858d"/>
+          </linearGradient>
+          <g id="ear">
+            <path d="M-44-3Q-42-46-33-77Q-30-89-20-83Q14-62 44-17L29 19-37 17Z" fill="url(#fur)" stroke="#131c33" stroke-width="5"/>
+            <path d="M-33-16Q-32-49-26-67Q-23-71-17-65L21-24Z" fill="#d98092"/>
+            <path d="M-29-22L-25-52Q-13-46-1-27Z" fill="#ffb4ae"/>
+            <path d="M-41-1l-4-26 13 10 4-13 13 16Z" fill="#354765"/>
+          </g>
+          <clipPath id="lid"><path id="lid-edge" d="M-32-32H32V32H-32Z"/></clipPath>
+          <g id="eye">
+            <g clip-path="url(#lid)">
+              <ellipse rx="26" ry="27" fill="url(#honey)" stroke="#10172c" stroke-width="4"/>
+              <g id="pupil">
+                <ellipse cx="2" cy="0" rx="17" ry="23" fill="#0b1227"/>
+                <ellipse cx="2" cy="16" rx="9" ry="4" fill="#303b61"/>
+              </g>
+              <g id="glint" fill="white">
+                <circle cx="-6" cy="-8" r="6.4"/><circle cx="7" cy="6" r="2.8"/>
+              </g>
+            </g>
+            <path id="brow" fill="none" stroke="#0b1327" stroke-width="5"/>
+          </g>
+          <g id="cheek" stroke="#f594a0" stroke-width="3">
+            <ellipse rx="17" ry="8" fill="#ff9eac" opacity=".17" stroke="none"/>
+            <path d="M-9 3l4-6m3 6 4-6m3 6 4-6"/>
+          </g>
+          <path id="whiskers" d="M-93 18l-46-8m44 19-50 6m57 4-38 18" stroke="#52617e" stroke-width="3.6" fill="none"/>
+          <g id="paw">
+            <path d="M-29 5Q-27-24-2-23Q25-23 29 5Q31 22 16 23H-14Q-32 23-29 5Z" fill="url(#fur)" stroke="#10182c" stroke-width="4"/>
+            <path d="M-10 21q-1-7 2-11m17 11q2-6-1-11" fill="none" stroke="#10182c" stroke-width="3"/>
+          </g>
+          <g id="beans">
+            <path d="M-40 0C-51-23-41-39-26-35C-23-53-4-57 2-43C14-56 31-47 29-29C45-32 52-12 40 3C44 30 25 44-1 44C-27 44-46 27-40 0Z" fill="url(#fur)" stroke="#111931" stroke-width="4"/>
+            <g fill="url(#pad)">
+              <ellipse cx="-30" cy="-16" rx="8" ry="11" transform="rotate(-24 -30 -16)"/>
+              <ellipse cx="-12" cy="-30" rx="8.8" ry="12" transform="rotate(-10 -12 -30)"/>
+              <ellipse cx="13" cy="-27" rx="8.8" ry="12" transform="rotate(10 13 -27)"/>
+              <ellipse cx="31" cy="-10" rx="8" ry="11" transform="rotate(22 31 -10)"/>
+              <path d="M-20 7C-11 2-13-9-2-9C9-9 10 3 17 7C32 16 21 32 9 27Q0 23-10 27C-24 31-33 15-20 7Z"/>
+            </g>
+            <path d="M-15-34l2-2m21 5 2-2M-7 0q3-5 7-4" fill="none" stroke="#ffded6" stroke-width="3"/>
+          </g>
+          <path id="steam" d="M0 0Q-4-13-14-13C-25-13-34-22-28-33C-40-48-17-62-8-51C6-63 21-46 13-36C22-22 3-21 0 0Z" fill="white" stroke="#d7deed" stroke-width="3"/>
+          <path id="star" d="M0-20C3-5 4-3 17 0Q3 2 0 20Q-2 3-17 0Q-2-2 0-20Z" fill="#ffbd36"/>
+          <g id="rays" stroke="#ffa933" stroke-width="7">
+            <path d="M-11-9l-15-18M4-14l-1-24M17-10l12-16"/>
+          </g>
+        </defs>
+        <ellipse id="cat-shadow" cy="153" rx="116" ry="12" fill="#23345b" opacity=".14"/>
+        <g id="dust"><use href="#steam" transform="translate(-94 144) rotate(-56)"/><use href="#steam" transform="translate(99 144) scale(-1 1) rotate(-56)"/></g>
+        <g id="kitten">
+          <path id="tail" fill="none" stroke="#1d2843" stroke-width="31"/>
+          <path id="tail-tip" fill="none" stroke="#354569" stroke-width="9"/>
+          <g id="torso">
+            <path d="M-80 139C-124 125-112 79-87 67Q-70 8 0 7Q70 8 87 67C112 79 124 125 80 139Z" fill="url(#fur)" stroke="#111a30" stroke-width="5"/>
+            <path d="M-73 41Q0 72 73 41L66 61Q0 85-66 61Z" fill="#607aed" stroke="#304ba9" stroke-width="4"/>
+            <path d="M-62 50Q0 71 62 50" fill="none" stroke="#88a6ff" stroke-width="4"/>
+            <g id="bell">
+              <path d="M0 0v9" stroke="#be7117" stroke-width="9"/>
+              <circle cy="23" r="19" fill="url(#gold)" stroke="#cf7614" stroke-width="2.8"/>
+              <path d="M-18 20Q0 16 18 20" fill="none" stroke="#c57917" stroke-width="3"/>
+              <path d="M-11 15q2-5 8-6" stroke="#fff8c5" stroke-width="3.5" fill="none"/>
+              <circle cy="29" r="4" fill="#79472a"/><path d="M0 30v10" stroke="#79472a" stroke-width="3"/>
+            </g>
+          </g>
+          <g id="head">
+            <g id="ears"><use id="ear-l" href="#ear"/><use id="ear-r" href="#ear"/></g>
+            <path d="M-116-6C-114-61-67-85 0-85C67-85 114-61 116-6L126-12L120 9L128 11C124 64 65 90 0 90C-65 90-124 64-128 11L-120 9L-126-12Z" fill="url(#fur)" stroke="#131d33" stroke-width="4.5"/>
+            <path d="M-39-78Q-25-49-20-48L-16-82M-9-82Q0-31 9-82M16-82L20-48Q28-50 39-78" fill="#202e4a"/>
+            <path d="M-93-49q14-13 36-20m-46 31 3-4" stroke="#536583" stroke-width="5" fill="none"/>
+            <g id="face">
+              <use href="#whiskers"/><use href="#whiskers" transform="scale(-1 1)"/>
+              <use href="#cheek" x="-77" y="35"/><use href="#cheek" x="77" y="35"/>
+              <g id="eyes"><use href="#eye" transform="translate(-47 3)"/><use href="#eye" transform="translate(47 3) scale(-1 1)"/></g>
+              <g id="shout" transform="translate(0 38)">
+                <path d="M-26-5Q-10-12 0-6Q10-12 26-5C24 34-24 34-26-5Z" fill="#59263c" stroke="#0b1226" stroke-width="4"/>
+                <path d="M-16 12Q0 3 16 12Q0 28-16 12" fill="#ff8291"/>
+                <path d="M-22-4l11-2-4 12q-2 3-7-10m44 0-11-2 4 12q2 3 7-10" fill="#fff7e8"/>
+              </g>
+              <path id="muzzle" d="M0 24v6q-13 14-26 1m26-1q13 14 26 1" fill="none" stroke="#f1e4dd" stroke-width="3.6"/>
+              <path d="M-8 17Q0 14 8 17Q12 20 2 26Q0 27-2 26Q-12 20-8 17" fill="#ffacb1"/>
+            </g>
+          </g>
+          <g fill="none" stroke="#1e2a46" stroke-width="40"><path id="arm-l"/><path id="arm-r"/></g>
+          <use id="paw-r" href="#paw"/>
+          <g id="paw-l"><use id="toes" href="#paw"/><use id="pads" href="#beans"/></g>
+          <g id="temper" fill="none" stroke="#ff594f" stroke-width="8">
+            <path d="M-25-6Q-6-6-6-25M6-25Q6-6 25-6M25 6Q6 6 6 25M-6 25Q-6 6-25 6"/>
+          </g>
+          <use id="huff-l" href="#steam"/><use id="huff-r" href="#steam"/>
+          <use id="spark-l" href="#star"/><use id="spark-r" href="#star"/>
+          <use id="impact" href="#rays"/>
+        </g>
+      </svg>
+    </div>
+  </template>
 </body>
 </html>

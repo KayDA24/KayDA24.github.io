@@ -36,10 +36,24 @@ nav a:hover,button:hover {text-decoration:none;color:var(--blue)}
 .cv:hover {background:var(--blue);text-decoration:none}
 :focus-visible {outline:2px solid var(--blue);outline-offset:5px}
 ::selection {background:#dceaff}
-.mark {display:flex;touch-action:manipulation}
+.mark {display:flex;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mark .cat {fill:#172134;stroke:none;overflow:visible;transform-origin:50% 87%}
-.cat-closed,.cat-wide,.cat-dream {opacity:0}
-.cat-dream {pointer-events:none}
+.cat-closed,.cat-wide,.cat-dream,.cat-warning {opacity:0}
+.cat-dream,.cat-warning {pointer-events:none}
+.mark.grumpy .cat-warning {opacity:1;transform-origin:54px 2px}
+.mark.grumpy .cat-eyes {opacity:1;transform-origin:36px 15px;transform:scaleY(1.9)}
+.mark.grumpy .cat-wide {opacity:0}
+.mark.away .cat {visibility:hidden}
+.cat-stage {
+  position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;
+  display:grid;place-items:center;
+}
+.cat-veil {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,#f8fafff7 0%,#f5f8ffe0 40%,#ebf1fc80 100%);
+  backdrop-filter:blur(4px);
+}
+.cat-stage svg {position:relative;width:min(96vmin,640px);height:auto;overflow:visible;stroke:none;stroke-width:0}
 @media (prefers-reduced-motion:no-preference) {
   .cat-breath,.cat-body {transform-origin:27px 40px}
   .cat-head {transform-origin:37px 23px}
@@ -56,8 +70,13 @@ nav a:hover,button:hover {text-decoration:none;color:var(--blue)}
   .mark.asleep .cat-dream {opacity:1}
   .mark.asleep .cat-dream path {opacity:0;animation:dream 2.8s .55s ease-in-out infinite}
   .mark.asleep .cat-dream path+path {animation-delay:.95s}
-  .mark:is(.asleep,.pouncing) .cat-eyes {opacity:0}
-  .mark.asleep .cat-closed,.mark.pouncing .cat-wide {opacity:1}
+  .mark.asleep .cat-eyes,.mark.pouncing:not(.grumpy) .cat-eyes {opacity:0}
+  .mark.asleep .cat-closed,.mark.pouncing:not(.grumpy) .cat-wide {opacity:1}
+  .mark.grumpy .cat-warning {animation:fume .3s ease-in-out infinite alternate}
+  @keyframes fume {
+    from {transform:rotate(-9deg) scale(.83)}
+    to {transform:rotate(10deg) scale(1.15)}
+  }
   .mark.pouncing .cat-tail {transform:rotate(14deg)}
   .mark.pouncing .cat-bell {animation:jingle .34s ease-in-out 3}
   @keyframes purr {

@@ -10,64 +10,6 @@
   const scale = viewer.querySelector(".scale");
   const korean = () => root.lang === "ko";
 
-  const mark = document.querySelector(".mark");
-  const cat = mark.querySelector(".cat");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let napTimer, hop;
-  let direction = 1;
-
-  function wakeCat() {
-    clearTimeout(napTimer);
-    mark.classList.remove("asleep");
-    if (!reducedMotion.matches) {
-      napTimer = setTimeout(() => mark.classList.add("asleep"), 2800);
-    }
-  }
-  mark.addEventListener("pointerenter", wakeCat);
-  mark.addEventListener("focus", wakeCat);
-  mark.addEventListener("click", event => {
-    if (!cat || !cat.animate || reducedMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    wakeCat();
-    const box = mark.getBoundingClientRect();
-    const next = nav[0].getBoundingClientRect();
-    const center = box.left + box.width / 2;
-    // Keep the link stationary, even when the cat dodges a second click mid-hop.
-    const start = getComputedStyle(cat).transform;
-    const current = cat.getBoundingClientRect();
-    const x = current.left + current.width / 2 - center;
-    hop?.cancel();
-    const pointer = event.clientX - center;
-    direction = event.detail && Math.abs(pointer) > 7 && Math.abs(x) < 7
-      ? -Math.sign(pointer) : -direction;
-    const room = direction < 0 ? box.left : (next.top >= box.bottom ? innerWidth : next.left) - box.right;
-    const dx = direction * Math.min(23, Math.max(0, room - 3));
-    const pose = (offset, left, up, angle, sx, sy, easing = "ease-in-out") => ({
-      offset, easing, transform:`translate(${left}px,${-up}px) rotate(${angle}deg) scale(${sx},${sy})`
-    });
-    mark.classList.add("pouncing");
-    hop = cat.animate([
-      {offset:0, transform:start},
-      pose(.10, x, 0, -4*direction, 1.09, .82, "ease-out"),
-      pose(.25, (x+dx)*.5, Math.min(8, box.top-3), 9*direction, .95, 1.06, "ease-in"),
-      pose(.39, dx, 0, 0, 1.11, .85),
-      pose(.48, dx, 0, -5*direction, 1, 1),
-      pose(.62, dx, 0, -5*direction, 1, 1),
-      pose(.68, dx, 0, 0, 1.05, .91, "ease-out"),
-      pose(.79, dx*.48, 5, -6*direction, .98, 1.03, "ease-in"),
-      pose(.91, 0, 0, 0, 1.06, .9),
-      pose(1, 0, 0, 0, 1, 1)
-    ], 1040);
-    hop.onfinish = event => {
-      if (event.target === hop) mark.classList.remove("pouncing");
-    };
-  });
-  reducedMotion.addEventListener?.("change", () => {
-    hop?.cancel();
-    mark.classList.remove("pouncing");
-    wakeCat();
-  });
-  wakeCat();
-
   function zoom(large) {
     scroller.classList.toggle("large", large);
     scale.setAttribute("aria-pressed", String(large));

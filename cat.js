@@ -8,16 +8,16 @@
   let scene, frame, stillTimer;
   let taps = [];
 
-  function wakeCat() {
+  function wakeCat(delay = 2800) {
     if (scene) return;
     clearTimeout(napTimer);
     mark.classList.remove("asleep");
     if (!reducedMotion.matches) {
-      napTimer = setTimeout(() => mark.classList.add("asleep"), 2800);
+      napTimer = setTimeout(() => mark.classList.add("asleep"), delay);
     }
   }
-  mark.addEventListener("pointerenter", wakeCat);
-  mark.addEventListener("focus", wakeCat);
+  mark.addEventListener("pointerenter", () => wakeCat());
+  mark.addEventListener("focus", () => wakeCat());
   mark.addEventListener("click", event => {
     if (!cat || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (scene) {
@@ -76,7 +76,7 @@
     };
   });
   reducedMotion.addEventListener?.("change", resetCat);
-  wakeCat();
+  wakeCat(1000);
 
   function resetCat() {
     cancelAnimationFrame(frame);

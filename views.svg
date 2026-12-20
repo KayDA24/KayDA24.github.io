@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 146" fill="none" stroke-linejoin="round">
+ <defs>
+  <pattern id="paper" width="13" height="13" patternUnits="userSpaceOnUse"><circle r=".8" cx="4" cy="4" fill="#c6d4e5"/></pattern>
+  <g id="camera" stroke="#4969a4" stroke-width="1.5">
+   <path fill="#cfe1fa" d="m0 0 29-17v26l-10 6L0 0l19-8 10-9M19-8v23"/>
+   <path fill="#98baf1" d="M19-8v23l10-6v-26Z"/>
+   <path d="m19-8 2-7 8-2"/><circle r="2.4" fill="#4368a5"/>
+  </g>
+  <radialGradient id="sphere" cx=".31" cy=".26" r=".74"><stop stop-color="#ffd294"/><stop offset=".55" stop-color="#faa55a"/><stop offset="1" stop-color="#c9592a"/></radialGradient>
+ </defs>
+ <path fill="#f5f8fc" d="M0 0h240v146H0z"/><path fill="url(#paper)" d="M0 0h240v146H0z"/>
+ <ellipse cx="120" cy="78" rx="99" ry="43" stroke="#94afcd" stroke-width="1.4" stroke-dasharray="4 4" transform="rotate(-10 120 78)"/>
+ <g stroke="#8faacd" stroke-width="1.2" stroke-dasharray="3 3"><path d="m32 68 74 25M198 32 116 75m65 33-53-42M70 121l37-49"/></g>
+ <path d="m72 82 42-23 54 25-43 23Z" fill="#dce6f3"/>
+ <path d="m91 53 24 13v32L91 85Z" fill="#5a8ae2"/>
+ <path d="m115 66 26-14v32l-26 14Z" fill="#34549b"/>
+ <path d="m91 53 24-14 26 13-26 14Z" fill="#adcdfc"/>
+ <ellipse cx="143" cy="87" rx="19" ry="8" fill="#7189a5" opacity=".38"/>
+ <circle cx="141" cy="71" r="19" fill="url(#sphere)"/>
+ <use href="#camera" transform="translate(22 68) rotate(10)"/>
+ <use href="#camera" transform="translate(201 32) rotate(-24) scale(-.94 .94)"/>
+ <use href="#camera" transform="translate(184 104) rotate(29) scale(-.87 .87)"/>
+ <use href="#camera" transform="translate(70 122) rotate(-35) scale(.82)"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 146" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="dot" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".8" fill="#758faa" opacity=".36"/></pattern>
+  <linearGradient id="indigo" x2=".75" y2="1"><stop stop-color="#83aeeb"/><stop offset="1" stop-color="#355b9c"/></linearGradient>
+  
+ </defs>
+ <path fill="#f6f6fc" d="M0 0h240v146H0z"/>
+ <path fill="url(#dot)" d="M0 0h240v146H0z"/>
+ <path d="M120 47 67 98h106Z" stroke="#879dc2" stroke-width="2" stroke-dasharray="4 5"/>
+ <g stroke-width="1.4"><circle cx="120" cy="43" r="27" fill="#dfeaff" stroke="#91afe0"/>
+ <circle cx="64" cy="98" r="26" fill="#fce4d3" stroke="#e6b28a"/>
+ <circle cx="176" cy="98" r="26" fill="#d0eae6" stroke="#8abbb5"/></g>
+ <g stroke-width="2.6" stroke="#4b71b8"><path d="M114 51c0-5-6-5-6-13a12 12 0 0 1 24 0c0 8-6 8-6 13Zm2 5h8m-4-6v-9l-4-4m4 4 4-4"/></g>
+ <path d="M47 99h8l4-9 6 17 6-21 4 13h6" stroke="#c97540" stroke-width="2.6"/>
+ <path d="M176 112v-10q0-6 8-10l5-4m-11 9-11-9m-2 7v-9h8m7 0h10v9" stroke="#367f83" stroke-width="2.7"/>
+</svg>

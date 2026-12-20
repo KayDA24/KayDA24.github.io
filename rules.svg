@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 146" fill="none" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="blue"><stop stop-color="#8cb3f6"/><stop offset=".38" stop-color="#5378c5"/><stop offset="1" stop-color="#263f7d"/></linearGradient>
+  <linearGradient id="steel"><stop stop-color="#9facbf"/><stop offset=".35" stop-color="#e8f0ff"/><stop offset="1" stop-color="#71839f"/></linearGradient>
+  <linearGradient id="copper"><stop stop-color="#ffb669"/><stop offset=".45" stop-color="#ed8645"/><stop offset="1" stop-color="#c35327"/></linearGradient>
+  <pattern id="paper" width="13" height="13" patternUnits="userSpaceOnUse"><circle r=".8" cx="4" cy="4" fill="#c6d4e5"/></pattern>
+  <g id="part">
+   <path d="M-44 9 0-13 44 9 0 31Z" fill="#afbfd7" opacity=".38"/>
+   <path d="M-40 0 0 19 40 0v8L0 27-40 8Z" fill="#7896c5"/>
+   <path d="M0 19 40 0v8L0 27Z" fill="#4c6697"/>
+   <path d="M-40 0 0-19 40 0 0 19Z" fill="#c5dcff" stroke="#96b2dc" stroke-width=".6"/>
+   <g fill="#7896c5"><ellipse cx="30" rx="2.7" ry="1.5"/><ellipse cx="-30" rx="2.7" ry="1.5"/><ellipse cy="14" rx="2.7" ry="1.5"/></g>
+   <path d="M-22-16v15a22 10 0 0 0 44 0v-15Z" fill="url(#blue)"/>
+   <ellipse cy="-16" rx="22" ry="10" fill="#7fa4ec"/>
+   <ellipse cy="-16" rx="13" ry="6" fill="#345188"/>
+   <path d="M-10-44v29a10 4.6 0 0 0 20 0v-29Z" fill="url(#steel)"/>
+   <ellipse cy="-44" rx="10" ry="4.8" fill="#e2e9f2" stroke="#94a6c2" stroke-width=".8"/>
+   <path d="m-4-44 2-1.8h4l2 1.8-2 1.8h-4Z" fill="#6883a9"/>
+  </g>
+ </defs>
+ <path fill="#f5f8fc" d="M0 0h240v146H0z"/><path fill="url(#paper)" d="M0 0h240v146H0z"/>
+ <use href="#part" x="58" y="84"/><use href="#part" x="182" y="84"/>
+ <g transform="translate(58 84)">
+  <path d="M-18-29v10a18 8 0 0 0 36 0v-10Z" fill="url(#copper)"/>
+  <path d="M-18-29a18 8 0 0 0 36 0 18 8 0 0 0-8-6.7v6.7a10 4.6 0 0 1-20 0v-6.7a18 8 0 0 0-8 6.7" fill="#ffbf7e"/>
+ </g>
+ <g stroke="#d76a34" stroke-width="1.6" stroke-dasharray="3 2">
+  <ellipse cx="182" cy="57" rx="19" ry="8"/>
+  <path d="M163 57v9a19 8 0 0 0 38 0v-9"/>
+ </g>
+ <path d="M106 73h26m-7-7 7 7-7 7" stroke="#637ca3" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -49,6 +49,8 @@ button[aria-pressed=true] {font-weight:bold;color:var(--ink)}
 .bio {max-width:668px;flex:1;font-size:17px;line-height:1.77}
 .portrait {display:block;width:22%;height:auto;border-radius:18px;box-shadow:0 0 0 1px #15375910,0 6px 22px #192e5a09;margin-right:1.6%}
 h1,h2 {color:var(--ink);font-size:55px;line-height:1.2;letter-spacing:-.055em;font-weight:750}
+h1 {word-spacing:.11em;letter-spacing:-.047em}
+h2,h3 {word-spacing:.045em}
 .hangul {font-size:.4em;letter-spacing:-.03em;font-weight:500;color:var(--dim);margin-left:9px;white-space:nowrap}
 .bio p {margin-top:16px}
 .bio a {font-weight:600}
@@ -172,6 +174,10 @@ footer span {margin:0 6px}
   summary {display:none}
   .award-row {display:grid}
   .project,.notes,.refs {display:none}
+}
+@media(max-width:530px) {
+  .contacts a:first-child {flex-basis:100%;width:fit-content}
+  .contacts {gap:8px 22px}
 }
 @media(max-width:380px) {
   nav a {font-size:12.5px}
